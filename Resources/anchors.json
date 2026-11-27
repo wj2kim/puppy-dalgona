@@ -1,0 +1,434 @@
+{
+ "golden-sit": [
+  0.5,
+  0.0
+ ],
+ "golden-happy": [
+  0.4018,
+  0.0
+ ],
+ "golden-sleep": [
+  0.4914,
+  0.0
+ ],
+ "golden-sniff": [
+  0.4436,
+  0.0
+ ],
+ "dachshund-sit": [
+  0.5,
+  0.0
+ ],
+ "dachshund-happy": [
+  0.4042,
+  0.0
+ ],
+ "dachshund-sleep": [
+  0.5,
+  0.0
+ ],
+ "dachshund-sniff": [
+  0.4462,
+  0.0
+ ],
+ "shiba-sit": [
+  0.5,
+  0.0
+ ],
+ "shiba-happy": [
+  0.4099,
+  0.0
+ ],
+ "shiba-sleep": [
+  0.4909,
+  0.0
+ ],
+ "shiba-sniff": [
+  0.4247,
+  0.0
+ ],
+ "golden-notice": [
+  0.4266,
+  0.0
+ ],
+ "golden-dash1": [
+  0.5,
+  0.0
+ ],
+ "golden-dash2": [
+  0.5,
+  0.0
+ ],
+ "golden-leap": [
+  0.4948,
+  0.0
+ ],
+ "golden-carry": [
+  0.5,
+  0.0
+ ],
+ "golden-proud": [
+  0.4732,
+  0.0
+ ],
+ "golden-wag1": [
+  0.543,
+  0.0
+ ],
+ "golden-wag2": [
+  0.4422,
+  0.0
+ ],
+ "golden-walk1": [
+  0.5,
+  0.0
+ ],
+ "golden-walk2": [
+  0.5,
+  0.0
+ ],
+ "golden-walk3": [
+  0.5,
+  0.0
+ ],
+ "golden-walk4": [
+  0.5,
+  0.0
+ ],
+ "golden-pet0": [
+  0.4333,
+  0.0
+ ],
+ "golden-pet1": [
+  0.5,
+  0.0
+ ],
+ "golden-pet2": [
+  0.5,
+  0.0
+ ],
+ "golden-pet3": [
+  0.4638,
+  0.0
+ ],
+ "golden-pet4": [
+  0.5,
+  0.0
+ ],
+ "golden-rest": [
+  0.5,
+  0.0
+ ],
+ "golden-snowsurprise": [
+  0.3472,
+  0.0
+ ],
+ "golden-snowhit": [
+  0.4188,
+  0.0
+ ],
+ "golden-snowshake": [
+  0.5211,
+  0.0
+ ],
+ "golden-snowhappy": [
+  0.4515,
+  0.0
+ ],
+ "golden-dive0": [
+  0.4971,
+  0.0
+ ],
+ "golden-dive1": [
+  0.4966,
+  0.0
+ ],
+ "golden-dive2": [
+  0.4966,
+  0.0
+ ],
+ "golden-dive3": [
+  0.4929,
+  0.0
+ ],
+ "golden-dive4": [
+  0.4846,
+  0.0
+ ],
+ "golden-dive5": [
+  0.4962,
+  0.0
+ ],
+ "golden-dive6": [
+  0.4927,
+  0.0
+ ],
+ "golden-dive7": [
+  0.5,
+  0.0
+ ],
+ "golden-dive8": [
+  0.4965,
+  0.0
+ ],
+ "golden-dive9": [
+  0.4969,
+  0.0
+ ],
+ "dachshund-notice": [
+  0.4467,
+  0.0
+ ],
+ "dachshund-dash1": [
+  0.5,
+  0.0
+ ],
+ "dachshund-dash2": [
+  0.5,
+  0.0
+ ],
+ "dachshund-leap": [
+  0.4734,
+  0.0
+ ],
+ "dachshund-carry": [
+  0.5,
+  0.0
+ ],
+ "dachshund-proud": [
+  0.4342,
+  0.0
+ ],
+ "dachshund-wag1": [
+  0.5524,
+  0.0
+ ],
+ "dachshund-wag2": [
+  0.4375,
+  0.0
+ ],
+ "dachshund-walk1": [
+  0.5,
+  0.0
+ ],
+ "dachshund-walk2": [
+  0.5,
+  0.0
+ ],
+ "dachshund-walk3": [
+  0.5,
+  0.0
+ ],
+ "dachshund-walk4": [
+  0.5,
+  0.0
+ ],
+ "dachshund-pet0": [
+  0.4559,
+  0.0
+ ],
+ "dachshund-pet1": [
+  0.5,
+  0.0
+ ],
+ "dachshund-pet2": [
+  0.5,
+  0.0
+ ],
+ "dachshund-pet3": [
+  0.4897,
+  0.0
+ ],
+ "dachshund-pet4": [
+  0.5,
+  0.0
+ ],
+ "dachshund-rest": [
+  0.5,
+  0.0
+ ],
+ "dachshund-snowsurprise": [
+  0.3571,
+  0.0
+ ],
+ "dachshund-snowhit": [
+  0.4317,
+  0.0
+ ],
+ "dachshund-snowshake": [
+  0.4533,
+  0.0
+ ],
+ "dachshund-snowhappy": [
+  0.4613,
+  0.0
+ ],
+ "dachshund-dive0": [
+  0.5,
+  0.0
+ ],
+ "dachshund-dive1": [
+  0.5,
+  0.0
+ ],
+ "dachshund-dive2": [
+  0.4964,
+  0.0
+ ],
+ "dachshund-dive3": [
+  0.5037,
+  0.0
+ ],
+ "dachshund-dive4": [
+  0.5,
+  0.0
+ ],
+ "dachshund-dive5": [
+  0.496,
+  0.0
+ ],
+ "dachshund-dive6": [
+  0.4961,
+  0.0
+ ],
+ "dachshund-dive7": [
+  0.4924,
+  0.0
+ ],
+ "dachshund-dive8": [
+  0.4963,
+  0.0
+ ],
+ "dachshund-dive9": [
+  0.4933,
+  0.0
+ ],
+ "shiba-notice": [
+  0.4239,
+  0.0
+ ],
+ "shiba-dash1": [
+  0.5,
+  0.0
+ ],
+ "shiba-dash2": [
+  0.5,
+  0.0
+ ],
+ "shiba-leap": [
+  0.4676,
+  0.0
+ ],
+ "shiba-carry": [
+  0.5,
+  0.0
+ ],
+ "shiba-proud": [
+  0.5281,
+  0.0
+ ],
+ "shiba-wag1": [
+  0.5401,
+  0.0
+ ],
+ "shiba-wag2": [
+  0.437,
+  0.0
+ ],
+ "shiba-walk1": [
+  0.5,
+  0.0
+ ],
+ "shiba-walk2": [
+  0.5,
+  0.0
+ ],
+ "shiba-walk3": [
+  0.5,
+  0.0
+ ],
+ "shiba-walk4": [
+  0.5,
+  0.0
+ ],
+ "shiba-pet0": [
+  0.4415,
+  0.0
+ ],
+ "shiba-pet1": [
+  0.5,
+  0.0
+ ],
+ "shiba-pet2": [
+  0.5,
+  0.0
+ ],
+ "shiba-pet3": [
+  0.4527,
+  0.0
+ ],
+ "shiba-pet4": [
+  0.5,
+  0.0
+ ],
+ "shiba-rest": [
+  0.5,
+  0.0
+ ],
+ "shiba-snowsurprise": [
+  0.3524,
+  0.0
+ ],
+ "shiba-snowhit": [
+  0.4294,
+  0.0
+ ],
+ "shiba-snowshake": [
+  0.5145,
+  0.0
+ ],
+ "shiba-snowhappy": [
+  0.4129,
+  0.0
+ ],
+ "shiba-dive0": [
+  0.4968,
+  0.0
+ ],
+ "shiba-dive1": [
+  0.5,
+  0.0
+ ],
+ "shiba-dive2": [
+  0.4923,
+  0.0
+ ],
+ "shiba-dive3": [
+  0.4921,
+  0.0
+ ],
+ "shiba-dive4": [
+  0.4958,
+  0.0
+ ],
+ "shiba-dive5": [
+  0.5,
+  0.0
+ ],
+ "shiba-dive6": [
+  0.4959,
+  0.0
+ ],
+ "shiba-dive7": [
+  0.496,
+  0.0
+ ],
+ "shiba-dive8": [
+  0.4961,
+  0.0
+ ],
+ "shiba-dive9": [
+  0.5,
+  0.0
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "golden-sit": [
+  32.5,
+  51.0
+ ],
+ "golden-happy": [
+  49.2,
+  52.5
+ ],
+ "golden-sleep": [
+  44.0,
+  62.5
+ ],
+ "golden-sniff": [
+  53.2,
+  25.5
+ ],
+ "dachshund-sit": [
+  35.8,
+  46.5
+ ],
+ "dachshund-happy": [
+  49.2,
+  49.5
+ ],
+ "dachshund-sleep": [
+  41.5,
+  50.0
+ ],
+ "dachshund-sniff": [
+  53.0,
+  23.0
+ ],
+ "shiba-sit": [
+  32.0,
+  52.0
+ ],
+ "shiba-happy": [
+  50.2,
+  57.5
+ ],
+ "shiba-sleep": [
+  41.5,
+  60.5
+ ],
+ "shiba-sniff": [
+  52.5,
+  24.5
+ ],
+ "golden-dash1": [
+  39.8,
+  46.5
+ ],
+ "golden-dash2": [
+  41.2,
+  44.5
+ ],
+ "dachshund-dash1": [
+  39.5,
+  39.5
+ ],
+ "dachshund-dash2": [
+  40.0,
+  42.5
+ ],
+ "shiba-dash1": [
+  41.5,
+  41.5
+ ],
+ "shiba-dash2": [
+  42.5,
+  39.5
+ ]
+}

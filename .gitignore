@@ -1,0 +1,7 @@
+build/
+.build/
+__pycache__/
+.DS_Store
+.env
+# 원본 스프라이트 시트는 공개하지 않는다. 앱에 들어가는 그림은 Resources/에 있다.
+art/
