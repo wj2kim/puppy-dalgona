@@ -12,22 +12,32 @@ final class OverlayView: SKView {
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 }
 
+/// 사용자가 가입해 만든 외부 링크. 비어 있으면 메뉴에 나오지 않는다.
+/// 앱이 직접 접속하지 않고 브라우저로 연다.
+private enum Links {
+    static let support = ""    // Buy Me a Coffee
+    static let customPet = ""  // 우리 강아지로 만들기 신청 폼
+}
+
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var panel: OverlayPanel!
     private var scene: SnowScene!
     private var statusItem: NSStatusItem!
     private var mouseTimer: Timer?
     private var overlayView: SKView!
-    // 눈 내리기·절전 모드·눈 멈추기는 셋 중 하나만 고른다
-    private let snowItem = NSMenuItem(title: "눈 내리기", action: #selector(chooseSnow), keyEquivalent: "")
-    private let lightItem = NSMenuItem(title: "절전 모드", action: #selector(chooseLightSnow), keyEquivalent: "")
-    private let stopItem = NSMenuItem(title: "눈 멈추기", action: #selector(stopSnow), keyEquivalent: "")
-    private let idleItem = NSMenuItem(title: "쉴 때만 내리기", action: #selector(toggleIdleSnow), keyEquivalent: "")
-    private let treeItem = NSMenuItem(title: "크리스마스 트리", action: #selector(toggleTree), keyEquivalent: "")
-    private let snowmanItem = NSMenuItem(title: "눈사람", action: #selector(toggleSnowman), keyEquivalent: "")
-    private let dogItem = NSMenuItem(title: "강아지", action: #selector(toggleDog), keyEquivalent: "")
+    // 눈 내리기·눈 적게 내리기·눈 멈추기는 셋 중 하나만 고른다
+    private let snowItem = NSMenuItem(title: String(localized: "Let It Snow"), action: #selector(chooseSnow), keyEquivalent: "")
+    private let lightItem = NSMenuItem(title: String(localized: "Light Snow"), action: #selector(chooseLightSnow), keyEquivalent: "")
+    private let stopItem = NSMenuItem(title: String(localized: "Stop Snow"), action: #selector(stopSnow), keyEquivalent: "")
+    private let idleItem = NSMenuItem(title: String(localized: "Only When I'm Idle"), action: #selector(toggleIdleSnow), keyEquivalent: "")
+    private let treeItem = NSMenuItem(title: String(localized: "Christmas Tree"), action: #selector(toggleTree), keyEquivalent: "")
+    private let snowmanItem = NSMenuItem(title: String(localized: "Snowman"), action: #selector(toggleSnowman), keyEquivalent: "")
+    private let dogItem = NSMenuItem(title: String(localized: "Puppy"), action: #selector(toggleDog), keyEquivalent: "")
     private let breedItems = Breed.allCases.map { NSMenuItem(title: $0.title, action: #selector(chooseBreed(_:)), keyEquivalent: "") }
-    private let loginItem = NSMenuItem(title: "로그인 시 자동 실행", action: #selector(toggleLogin), keyEquivalent: "")
+    private let demoItem = NSMenuItem(title: String(localized: "Demo Mode (for recording)"), action: #selector(toggleDemo), keyEquivalent: "")
+    private let supportItem = NSMenuItem(title: String(localized: "Buy Dalgona a Treat (Support)"), action: #selector(openSupport), keyEquivalent: "")
+    private let customPetItem = NSMenuItem(title: String(localized: "Request Your Own Dog"), action: #selector(openCustomPet), keyEquivalent: "")
+    private let loginItem = NSMenuItem(title: String(localized: "Launch at Login"), action: #selector(toggleLogin), keyEquivalent: "")
     private let defaults = UserDefaults.standard
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -127,15 +137,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.delegate = self
         // 견종·쉴 때만 내리기 항목을 직접 켜고 끈다
         menu.autoenablesItems = false
-        let quitItem = NSMenuItem(title: "종료", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        let quitItem = NSMenuItem(title: String(localized: "Quit"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         for (item, breed) in zip(breedItems, Breed.allCases) {
             item.representedObject = breed.rawValue
             item.indentationLevel = 1
         }
-        for item in [snowItem, lightItem, stopItem, idleItem, treeItem, snowmanItem, dogItem, loginItem] + breedItems { item.target = self }
+        for item in [snowItem, lightItem, stopItem, idleItem, treeItem, snowmanItem, dogItem, loginItem, demoItem, supportItem, customPetItem] + breedItems { item.target = self }
         [snowItem, lightItem, stopItem, idleItem, .separator(), treeItem, snowmanItem, dogItem].forEach(menu.addItem)
         breedItems.forEach(menu.addItem)
-        [.separator(), loginItem, .separator(), quitItem].forEach(menu.addItem)
+        supportItem.isHidden = Links.support.isEmpty
+        customPetItem.isHidden = Links.customPet.isEmpty
+        [.separator(), customPetItem, supportItem, .separator(), loginItem, demoItem, .separator(), quitItem].forEach(menu.addItem)
         statusItem.menu = menu
     }
 
@@ -152,6 +164,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             item.state = item.representedObject as? String == scene.breed.rawValue ? .on : .off
             item.isEnabled = scene.showDog
         }
+        // 녹화할 때만 쓰는 항목이라 Option 키를 누른 채 열 때만 보인다
+        demoItem.isHidden = !NSEvent.modifierFlags.contains(.option) && !scene.demoMode
+        demoItem.state = scene.demoMode ? .on : .off
         loginItem.state = SMAppService.mainApp.status == .enabled ? .on : .off
     }
 
@@ -168,6 +183,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func stopSnow() {
         scene.setSnowing(false)
         scene.clearSnow()
+    }
+
+    @objc private func openSupport() { open(Links.support) }
+    @objc private func openCustomPet() { open(Links.customPet) }
+
+    private func open(_ link: String) {
+        guard let url = URL(string: link) else { return }
+        NSWorkspace.shared.open(url)
+    }
+
+    @objc private func toggleDemo() {
+        scene.demoMode.toggle()
     }
 
     @objc private func toggleIdleSnow() {

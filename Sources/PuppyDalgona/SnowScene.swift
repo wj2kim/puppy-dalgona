@@ -33,7 +33,7 @@ final class SnowScene: SKScene {
         set { dog.breed = newValue }
     }
 
-    private static let maxGroundDepth: CGFloat = 18
+    private static let maxGroundDepth: CGFloat = 15
     private static let maxCapDepth: CGFloat = 10
     private static let shakeOffDepth: CGFloat = 6
     private static let snowmanRebuildDelay: TimeInterval = 6
@@ -42,6 +42,11 @@ final class SnowScene: SKScene {
     private static let capFullSnowTime: CGFloat = 45
     private static let treeFullSnowTime: CGFloat = 150
     private static let idleBeforeSnow: TimeInterval = 30
+
+    /// 녹화용 데모: 3초만 쉬어도 눈이 오고, 10배 빨리 쌓이고, 강아지가 화면 가운데에서 깨어 있다
+    var demoMode = false { didSet { dog.stayAwake = demoMode } }
+    private var idleBeforeSnow: TimeInterval { demoMode ? 3 : Self.idleBeforeSnow }
+    private var snowSpeed: CGFloat { demoMode ? 10 : 1 }
     private static let previewTime: TimeInterval = 20
 
     private let emitter = SKEmitterNode()
@@ -124,7 +129,8 @@ final class SnowScene: SKScene {
         dog.position = CGPoint(x: size.width * 0.5, y: groundY)
         frisbee.position = CGPoint(x: size.width * 0.6, y: groundY)
         setSnowing(true)
-        groundDepth = Self.maxGroundDepth * 0.65
+        // 강아지가 눈에 파고들 수 있는 깊이(10pt)를 넘겨서 시작한다
+        groundDepth = Self.maxGroundDepth * 0.7
         treeSnow = 0.5
     }
 
@@ -179,7 +185,7 @@ final class SnowScene: SKScene {
         // 입력 권한 없이 마지막 입력 시각만 본다
         let idle = CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: CGEventType(rawValue: ~0)!)
         if idle < 1, isWorkingOnMainScreen(now) { lastWorkHere = now - idle }
-        let resting = !snowOnlyWhenIdle || now - lastWorkHere >= Self.idleBeforeSnow || now < showUntil
+        let resting = !snowOnlyWhenIdle || now - lastWorkHere >= idleBeforeSnow || now < showUntil
         let want = isSnowing && resting
         if want != isFalling { want ? startFalling() : stopFalling() }
     }
@@ -270,8 +276,8 @@ final class SnowScene: SKScene {
             updateFalling()
         }
         if isFalling {
-            groundDepth = min(groundDepth + CGFloat(dt) * Self.maxGroundDepth / Self.groundFullSnowTime, Self.maxGroundDepth)
-            treeSnow = min(treeSnow + CGFloat(dt) / Self.treeFullSnowTime, 1)
+            groundDepth = min(groundDepth + CGFloat(dt) * snowSpeed * Self.maxGroundDepth / Self.groundFullSnowTime, Self.maxGroundDepth)
+            treeSnow = min(treeSnow + CGFloat(dt) * snowSpeed / Self.treeFullSnowTime, 1)
         }
         drawTree()
 
@@ -286,7 +292,7 @@ final class SnowScene: SKScene {
                 for window in windows where !touchesTop(window.rect) { capDepth[window.id] = Self.maxCapDepth * 0.5 }
             }
             if isFalling {
-                let step = Self.maxCapDepth / Self.capFullSnowTime * CGFloat(scanCountdown)
+                let step = Self.maxCapDepth / Self.capFullSnowTime * CGFloat(scanCountdown) * snowSpeed
                 for window in windows where !touchesTop(window.rect) {
                     capDepth[window.id] = min((capDepth[window.id] ?? 0) + step, Self.maxCapDepth)
                 }
@@ -312,7 +318,8 @@ final class SnowScene: SKScene {
         updateSnowballs(CGFloat(dt))
 
         dog.canDive = isFalling && groundDepth >= 10
-        if showDog, let event = dog.update(dt, groundTop: standY, minX: 150, maxX: size.width - 150) {
+        let roam: ClosedRange<CGFloat> = demoMode ? size.width / 2 - 300...size.width / 2 + 300 : 150...size.width - 150
+        if showDog, let event = dog.update(dt, groundTop: standY, minX: roam.lowerBound, maxX: roam.upperBound) {
             switch event {
             case .caught:
                 frisbee.isHidden = true
@@ -435,15 +442,17 @@ final class SnowScene: SKScene {
     }
 
     private func shakeOff(from rect: CGRect, depth: CGFloat) {
-        let count = min(12, max(3, Int(rect.width / 60 * depth / Self.maxCapDepth)))
-        let top = rect.maxY + depth / 2
-        dropCrumbs(count: count, x: rect.minX + 6...rect.maxX - 6, y: top...top)
+        // 털리기 시작하는 깊이에서 0, 가득 쌓이면 1
+        let fullness = (depth - Self.shakeOffDepth) / (Self.maxCapDepth - Self.shakeOffDepth)
+        let spacing = 100 - 70 * fullness
+        let count = min(40, max(3, Int(rect.width / spacing)))
+        dropCrumbs(count: count, x: rect.minX + 6...rect.maxX - 6, y: rect.maxY...rect.maxY + depth, scale: 0.4...0.7 + 0.3 * fullness)
     }
 
-    private func dropCrumbs(count: Int, x: ClosedRange<CGFloat>, y: ClosedRange<CGFloat>) {
+    private func dropCrumbs(count: Int, x: ClosedRange<CGFloat>, y: ClosedRange<CGFloat>, scale: ClosedRange<CGFloat> = 0.4...0.7) {
         for _ in 0..<count {
             let crumb = Art.sprite("ball", anchor: CGPoint(x: 0.5, y: 0.5))
-            crumb.setScale(.random(in: 0.4...0.7))
+            crumb.setScale(.random(in: scale))
             crumb.position = CGPoint(x: .random(in: x), y: .random(in: y))
             let fall = max(crumb.position.y - groundY, 20)
             crumb.zPosition = 9
@@ -552,7 +561,7 @@ final class SnowScene: SKScene {
             // 멀쩡한 눈사람 발치를 누르면 거기서 눈덩이가 생겨 바로 맞은 것처럼 됐다. 눈사람 위에서는 눈을 뭉치지 않는다.
             if snowmanStage > 0 { rebuildSnowman() }
         } else if showDog, dog.frame.contains(point) {
-            petting = (point.x, 0, 0)
+            if event.clickCount >= 2 { dog.dive() } else { petting = (point.x, 0, 0) }
         } else if isGroundSnow(point) {
             groundDepth = max(groundDepth - 0.3, 0)
             let ball = Snowball()

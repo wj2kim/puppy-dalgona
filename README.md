@@ -1,59 +1,69 @@
-# Puppy Dalgona · 댕댕이 달고나
+# Puppy Dalgona
 
-맥 화면에 사는 골든리트리버 달고나. 눈이 내리고, 창 위와 바닥에 눈이 쌓이고, 달고나가 뛰어논다.
+English | [한국어](README.ko.md)
 
-일하는 동안에는 눈이 그치고, 잠깐 손을 놓으면 다시 내린다.
+Dalgona is a golden retriever who lives on your Mac's screen. Snow falls, piles up on your windows and along the bottom of the screen, and Dalgona plays in it.
 
-## 다운로드
+The snow stops while you work and starts again when you take a break.
 
-**[PuppyDalgona.zip 받기](https://github.com/wj2kim/puppy-dalgona/releases/latest/download/PuppyDalgona.zip)**
+## Download
 
-macOS 13 이상, Apple Silicon·Intel 모두 지원.
+**[Download puppy-dalgona.zip](https://github.com/wj2kim/puppy-dalgona/releases/latest/download/puppy-dalgona.zip)**
 
-## 설치
+Requires macOS 13 or later. Works on Apple Silicon and Intel.
 
-Apple 공증을 받지 않은 무료 앱이라 처음 한 번은 직접 열어 줘야 한다.
+Use the link above. GitHub's green **Code → Download ZIP** button gives you the source code, not the app.
 
-1. zip을 풀고 `Puppy Dalgona.app`을 응용 프로그램 폴더로 옮긴다.
-2. 앱을 실행한다. "Apple이 확인할 수 없음" 경고가 뜨면 **완료**를 누른다.
-3. **시스템 설정 → 개인정보 보호 및 보안**으로 가서 맨 아래 **그래도 열기**를 누른다.
+## Install
 
-그다음부터는 그냥 열린다. 터미널에서 보안 기능을 끄는 명령(`xattr`, `spctl`)은 쓰지 않아도 된다.
+1. Unzip it and move `Puppy Dalgona.app` to your **Applications** folder.
+2. Double-click the app. macOS shows a **"Puppy Dalgona" Not Opened** warning.
+3. Click **Done**. The blue **Move to Trash** button deletes the app.
+4. Open **System Settings → Privacy & Security**, scroll down to **Security**, and click **Open Anyway**.
+5. Click **Open Anyway** again when asked, then confirm with your Mac password or Touch ID.
 
-## 할 수 있는 것
+You only do this once. You don't need any Terminal command that turns off security features (`xattr`, `spctl`).
 
-- **눈**: 마우스·키보드를 30초 동안 안 건드리면 내리고, 다시 일하면 그친다. 모니터가 여러 대면 메뉴바가 있는 모니터에서 일할 때만 그친다.
-- **쌓이는 눈**: 바닥, 창 윗변, 트리에 쌓인다. 창을 옮기면 쌓인 눈이 털려 떨어진다.
-- **눈덩이**: 바닥에 쌓인 눈을 끌어서 던진다. 눈사람이나 강아지를 맞힐 수 있다. 무너진 눈사람은 누르면 다시 선다.
-- **강아지**: 달고나(골든리트리버)가 기본이고, 메뉴에서 닥스훈트·시바로 바꿀 수 있다.
-  - 누르면 좋아한다.
-  - 누른 채 좌우로 문지르면 발라당 눕는다.
-  - 프리스비를 던지면 물어 온다.
-  - 눈이 깊이 쌓이면 가끔 눈 속에 파고든다.
-- **트리**: 한 번 누르면 조명이 켜지고, 두 번 누르면 흔들려서 쌓인 눈이 떨어진다.
+**Why the warning?** This is a free app that hasn't been notarized through Apple's paid developer program, so Apple can't vouch for it. It doesn't mean malware was found. All of the source code is in this repository.
 
-메뉴바의 눈송이 아이콘에서 눈 양, 트리·눈사람·강아지 표시, 로그인 시 자동 실행을 켜고 끈다.
+**Clicked Move to Trash?** Take the app out of the Trash or download it again, then continue from step 2.
 
-## 개인정보
+**Don't see Open Anyway?** Open the app once, click **Done** on the warning, then go back to System Settings. The button stays there for about an hour after you try to open the app.
 
-- 인터넷에 연결하지 않는다.
-- 키 입력 내용이나 화면 내용을 읽지 않는다. 마지막 입력 시각, 커서 위치, 창의 위치·크기와 어느 앱의 창인지만 본다.
-- 손쉬운 사용·화면 기록 같은 권한을 요구하지 않는다.
+## What it does
 
-## 삭제
+- **Snow**: Falls after 30 seconds without mouse or keyboard input and stops when you get back to work. With multiple monitors, it only stops when you work on the one with the menu bar.
+- **Snow that piles up**: On the bottom of the screen, the tops of your windows, and the tree. Move a window and its snow falls off.
+- **Snowballs**: Drag up some snow from the ground and throw it. You can hit the snowman or the puppy. Click a knocked-down snowman to rebuild it.
+- **Puppy**: Dalgona the golden retriever is the default. You can switch to a dachshund or a Shiba Inu from the menu.
+  - Click for a happy puppy.
+  - Hold and rub left and right for a belly flop.
+  - Throw the frisbee and the puppy brings it back.
+  - When the snow is deep, the puppy sometimes dives in. Double-click to make it dive right away.
+- **Tree**: Click once to turn on the lights. Double-click to shake off the snow.
 
-메뉴에서 **종료**를 누르고 응용 프로그램 폴더에서 `Puppy Dalgona.app`을 지운다.
+Use the puppy icon in the menu bar to set the amount of snow, show or hide the tree, snowman and puppy, and launch at login. The menu is in Korean or English, following your macOS language.
 
-## 직접 빌드
+## Privacy
+
+- It never connects to the internet.
+- It doesn't read what you type or what's on your screen. It only looks at the time of your last input, the cursor position, and the position, size and owning app of each window.
+- It doesn't ask for permissions such as Accessibility or Screen Recording.
+
+## Uninstall
+
+Choose **Quit** from the menu and delete `Puppy Dalgona.app` from your Applications folder.
+
+## Build it yourself
 
 ```sh
-scripts/build.sh        # build/Puppy Dalgona.app, build/PuppyDalgona.zip
+scripts/build.sh        # build/Puppy Dalgona.app, build/puppy-dalgona.zip
 ```
 
-Xcode Command Line Tools만 있으면 된다. 앱에 들어가는 그림은 `Resources/`에 들어 있다. 원본 스프라이트 시트는 공개하지 않으므로 `scripts/slice_art.py`는 참고용이다.
+You only need Xcode Command Line Tools. The art used by the app is in `Resources/`. The original sprite sheets aren't public, so `scripts/slice_art.py` is there for reference.
 
-## 라이선스
+## License
 
-코드는 MIT, 그림은 All rights reserved. 자세한 내용은 [LICENSE](LICENSE).
+The code is MIT. The art is All rights reserved: you may use it only to run the app and to build this repository as is. See [LICENSE](LICENSE).
 
-그림은 AI 이미지 생성 도구로 만든 뒤 다듬었다.
+The art was made with AI image generation tools and then touched up.

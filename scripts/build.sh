@@ -4,9 +4,9 @@ set -eu
 cd "$(dirname "$0")/.."
 
 APP="build/Puppy Dalgona.app"
-VERSION="0.1.0"
+VERSION="0.1.1"
 rm -rf build && mkdir -p build/vfs "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp Resources/*.png Resources/*.json Resources/AppIcon.icns "$APP/Contents/Resources/"
+cp -R Resources/*.lproj Resources/*.png Resources/*.json Resources/AppIcon.icns "$APP/Contents/Resources/"
 
 # Command Line Tools에 남은 옛 module.modulemap이 bridging.modulemap과 충돌하는 환경이 있다.
 # 시스템 파일을 지우지 않고 빈 파일로 가려서 컴파일한다.
@@ -30,6 +30,7 @@ cat > "$APP/Contents/Info.plist" <<EOF
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundleExecutable</key><string>PuppyDalgona</string>
   <key>CFBundleIdentifier</key><string>io.github.wj2kim.PuppyDalgona</string>
@@ -46,6 +47,6 @@ cat > "$APP/Contents/Info.plist" <<EOF
 EOF
 
 codesign --force --sign - "$APP"
-# 이름에 버전을 넣지 않아야 releases/latest/download/PuppyDalgona.zip 링크가 늘 최신판을 가리킨다
-ditto -c -k --keepParent "$APP" build/PuppyDalgona.zip
-echo "built: $APP, build/PuppyDalgona.zip"
+# 이름에 버전을 넣지 않아야 releases/latest/download/puppy-dalgona.zip 링크가 늘 최신판을 가리킨다
+ditto -c -k --keepParent "$APP" build/puppy-dalgona.zip
+echo "built: $APP, build/puppy-dalgona.zip"

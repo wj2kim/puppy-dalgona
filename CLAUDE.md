@@ -15,7 +15,7 @@ Puppy Dalgona(댕댕이 달고나). 맥 화면 위 투명 오버레이에 눈·�
 
 ```sh
 uv run scripts/slice_art.py export   # 그림을 바꿨을 때
-scripts/build.sh                     # build/Puppy Dalgona.app, build/PuppyDalgona.zip
+scripts/build.sh                     # build/Puppy Dalgona.app, build/puppy-dalgona.zip
 pkill -x PuppyDalgona; open "build/Puppy Dalgona.app"
 ```
 

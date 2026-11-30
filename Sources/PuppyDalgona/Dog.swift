@@ -5,9 +5,9 @@ enum Breed: String, CaseIterable {
 
     var title: String {
         switch self {
-        case .golden: "달고나 (골든리트리버)"
-        case .dachshund: "닥스훈트"
-        case .shiba: "시바"
+        case .golden: String(localized: "Dalgona (Golden Retriever)")
+        case .dachshund: String(localized: "Dachshund")
+        case .shiba: String(localized: "Shiba Inu")
         }
     }
 }
@@ -77,9 +77,19 @@ final class Dog: SKSpriteNode {
         }
     }
 
+    /// 녹화용 데모: 잠들지 않는다
+    var stayAwake = false
+
     private var isBusy: Bool { isCarrying || [.chase, .fetch, .scripted, .belly].contains(mode) }
 
     /// 클릭하면 제자리에서 혀 내밀고 헤헤 한다. 자고 있었으면 깬다.
+    /// 두 번 누르면 쌓인 눈에 파고든다. 헤헤 하던 중이어도 바로 뛰어든다.
+    func dive() {
+        guard canDive, !isCarrying, !isDiving, ![.chase, .fetch, .belly].contains(mode) else { return }
+        toy = nil
+        playDive()
+    }
+
     func poke() {
         guard !isBusy else { return }
         play([("happy", 1.4)]) { nil }
@@ -212,7 +222,7 @@ final class Dog: SKSpriteNode {
         case ..<0.65:
             mode = .sniff
             timer = .random(in: 2...4)
-        case ..<0.75:
+        case ..<0.75 where !stayAwake:
             mode = .sleep
             timer = .random(in: 10...20)
         case ..<0.8:
@@ -226,14 +236,18 @@ final class Dog: SKSpriteNode {
             let wags = Int.random(in: 16...24)
             play((0..<wags).map { ($0 % 2 == 0 ? "wag1" : "wag2", 0.18) }) { nil }
         case ..<0.98 where canDive:
-            // 쌓인 눈에 뛰어들었다가 머리에 눈을 얹고 나와서 턴다. 파묻힌 동안 더미가 꿈틀거린다.
-            let wiggle = (0..<4).map { ($0 % 2 == 0 ? "dive5" : "dive4", 0.22) }
-            play([("dive0", 0.6), ("dive1", 0.3), ("dive2", 0.2), ("dive3", 0.25), ("dive4", 0.7)] + wiggle
-                + [("dive6", 0.5), ("dive7", 0.4), ("dive8", 0.35), ("dive9", 1.4), ("snowshake", 0.7)]) { nil }
+            playDive()
         default:
             xScale = -xScale
             rest(.random(in: 2...5))
         }
+    }
+
+    /// 쌓인 눈에 뛰어들었다가 머리에 눈을 얹고 나와서 턴다. 파묻힌 동안 더미가 꿈틀거린다.
+    private func playDive() {
+        let wiggle = (0..<4).map { ($0 % 2 == 0 ? "dive5" : "dive4", 0.22) }
+        play([("dive0", 0.6), ("dive1", 0.3), ("dive2", 0.2), ("dive3", 0.25), ("dive4", 0.7)] + wiggle
+            + [("dive6", 0.5), ("dive7", 0.4), ("dive8", 0.35), ("dive9", 1.4), ("snowshake", 0.7)]) { nil }
     }
 
     private func rest(_ seconds: TimeInterval) {
