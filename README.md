@@ -2,6 +2,11 @@
 
 English | [한국어](README.ko.md)
 
+<p align="center">
+  <a href="https://github.com/wj2kim/puppy-dalgona/releases/latest/download/puppy-dalgona.zip"><img src="docs/download-en.svg" alt="Download for Mac" height="64"></a><br>
+  Free · macOS 13 or later · Apple Silicon and Intel · <a href="#install">How to install</a>
+</p>
+
 ![Dalgona dives into a pile of snow and pops out with snow on its head](docs/dive.gif)
 
 Dalgona is a golden retriever who lives on your Mac's screen. Snow falls, piles up on your windows and along the bottom of the screen, and Dalgona plays in it.
