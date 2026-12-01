@@ -42,7 +42,7 @@ Requires macOS 13 or later. Works on Apple Silicon and Intel.
 >
 > You only do this once.
 
-**Why the warning?** This is a free app that hasn't been notarized through Apple's paid developer program, so Apple can't vouch for it. It doesn't mean malware was found. The app never connects to the internet and doesn't read your screen or what you type. All of the source code is in this repository.
+**Why does macOS ask?** The first time you open an app that isn't registered with Apple, macOS asks you to allow it yourself. Puppy Dalgona never connects to the internet and doesn't read your screen or what you type. All of its source code is public in this repository.
 
 **Clicked Move to Trash?** Take the app out of the Trash or download it again, then continue from step 2.
 
