@@ -2,9 +2,17 @@
 
 English | [한국어](README.ko.md)
 
+![Dalgona dives into a pile of snow and pops out with snow on its head](docs/dive.gif)
+
 Dalgona is a golden retriever who lives on your Mac's screen. Snow falls, piles up on your windows and along the bottom of the screen, and Dalgona plays in it.
 
-The snow stops while you work and starts again when you take a break.
+The snow stops while you work and starts again when you take a break. Free and open source.
+
+| Rub for a belly flop | Throw the frisbee |
+|---|---|
+| ![Rub for a belly flop](docs/belly.gif) | ![Throw the frisbee](docs/frisbee.gif) |
+| **Throw snowballs** | **Shake the snow off the tree** |
+| ![Throw snowballs](docs/snowman.gif) | ![Shake the snow off the tree](docs/tree.gif) |
 
 ## Download
 
@@ -31,6 +39,8 @@ You only do this once. You don't need any Terminal command that turns off securi
 **Don't see Open Anyway?** Open the app once, click **Done** on the warning, then go back to System Settings. The button stays there for about an hour after you try to open the app.
 
 ## What it does
+
+![Snow piled on a window falls off as the window moves](docs/window.gif)
 
 - **Snow**: Falls after 30 seconds without mouse or keyboard input and stops when you get back to work. With multiple monitors, it only stops when you work on the one with the menu bar.
 - **Snow that piles up**: On the bottom of the screen, the tops of your windows, and the tree. Move a window and its snow falls off.

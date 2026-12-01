@@ -1,10 +1,20 @@
 Puppy Dalgona (댕댕이 달고나)
 Copyright (c) 2026 Paul Kim
 
+This repository uses two licenses.
+
+1. Source code (Sources/, scripts/): MIT License (full text below)
+2. Art (art/, and images in Resources/ and docs/): All rights reserved.
+   You may use it only to run the Puppy Dalgona app and to build this
+   repository as is. You may not extract it for use in other apps, products
+   or content, and you may not modify, redistribute or sell it.
+
+---
+
 이 저장소는 두 가지 라이선스를 쓴다.
 
 1. 소스 코드 (Sources/, scripts/): MIT License (아래 전문)
-2. 그림 (art/, Resources/ 의 이미지): All rights reserved.
+2. 그림 (art/, Resources/ 와 docs/ 의 이미지): All rights reserved.
    Puppy Dalgona 앱을 실행하고 이 저장소를 그대로 빌드하는 용도로만 쓸 수 있다.
    그림을 따로 떼어 다른 앱·상품·콘텐츠에 쓰거나 수정·재배포·판매할 수 없다.
 

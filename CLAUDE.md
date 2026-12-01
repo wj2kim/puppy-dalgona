@@ -9,6 +9,7 @@ Puppy Dalgona(댕댕이 달고나). 맥 화면 위 투명 오버레이에 눈·�
 | `Sources/PuppyDalgona/` | 앱 코드. `main.swift`(패널·메뉴), `SnowScene.swift`(눈·창·마우스), `Dog.swift`, `Toys.swift`, `Art.swift` |
 | `art/source/` | 받은 원본 스프라이트 시트. 공개하지 않아서 `.gitignore`에 있다. 로컬에만 있으니 따로 백업한다 |
 | `scripts/slice_art.py` | 시트를 잘라 크기·색·기준점을 맞춰 `Resources/`에 저장 |
+| `docs/` | README용 GIF (앱 녹화에서 자른 것) |
 | `Resources/` | 앱에 들어가는 PNG와 기준점 JSON (스크립트 산출물) |
 
 ## 실행
