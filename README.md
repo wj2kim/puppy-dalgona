@@ -3,7 +3,7 @@
 English | [한국어](README.ko.md)
 
 <p align="center">
-  <a href="https://github.com/wj2kim/puppy-dalgona/releases/latest/download/puppy-dalgona.zip"><img src="docs/download-en.svg" alt="Download for Mac" height="80"></a><br>
+  <a href="https://github.com/wj2kim/puppy-dalgona/releases/latest/download/puppy-dalgona.zip"><img src="docs/button-en.svg" alt="Download for Mac" height="80"></a><br>
   Free · macOS 13 or later · Apple Silicon and Intel · <a href="#install">How to install</a>
 </p>
 
@@ -36,9 +36,13 @@ Requires macOS 13 or later. Works on Apple Silicon and Intel.
 4. Open **System Settings → Privacy & Security**, scroll down to **Security**, and click **Open Anyway**.
 5. Click **Open Anyway** again when asked, then confirm with your Mac password or Touch ID.
 
-You only do this once. You don't need any Terminal command that turns off security features (`xattr`, `spctl`).
+> [!IMPORTANT]
+> **macOS won't open the app until you do step 4:**
+> System Settings → Privacy & Security → Security → **Open Anyway**
+>
+> You only do this once.
 
-**Why the warning?** This is a free app that hasn't been notarized through Apple's paid developer program, so Apple can't vouch for it. It doesn't mean malware was found. All of the source code is in this repository.
+**Why the warning?** This is a free app that hasn't been notarized through Apple's paid developer program, so Apple can't vouch for it. It doesn't mean malware was found. The app never connects to the internet and doesn't read your screen or what you type. All of the source code is in this repository.
 
 **Clicked Move to Trash?** Take the app out of the Trash or download it again, then continue from step 2.
 
@@ -59,12 +63,6 @@ You only do this once. You don't need any Terminal command that turns off securi
 - **Tree**: Click once to turn on the lights. Double-click to shake off the snow.
 
 Use the puppy icon in the menu bar to set the amount of snow, show or hide the tree, snowman and puppy, and launch at login. The menu is in Korean or English, following your macOS language.
-
-## Privacy
-
-- It never connects to the internet.
-- It doesn't read what you type or what's on your screen. It only looks at the time of your last input, the cursor position, and the position, size and owning app of each window.
-- It doesn't ask for permissions such as Accessibility or Screen Recording.
 
 ## Uninstall
 

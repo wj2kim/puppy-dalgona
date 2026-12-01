@@ -3,7 +3,7 @@
 [English](README.md) | 한국어
 
 <p align="center">
-  <a href="https://github.com/wj2kim/puppy-dalgona/releases/latest/download/puppy-dalgona.zip"><img src="docs/download-ko.svg" alt="맥용 무료 다운로드" height="80"></a><br>
+  <a href="https://github.com/wj2kim/puppy-dalgona/releases/latest/download/puppy-dalgona.zip"><img src="docs/button-ko.svg" alt="맥용 무료 다운로드" height="80"></a><br>
   무료 · macOS 13 이상 · Apple Silicon·Intel · <a href="#설치">설치 방법</a>
 </p>
 
@@ -36,9 +36,13 @@ macOS 13 이상, Apple Silicon·Intel 모두 지원.
 4. **시스템 설정 → 개인정보 보호 및 보안**을 열고 아래로 내려 **보안** 항목에서 **그래도 열기**를 누른다.
 5. 다시 묻는 창에서 **그래도 열기**를 누르고 Mac 암호나 Touch ID로 확인한다.
 
-처음 한 번만 하면 된다. 터미널에서 보안 기능을 끄는 명령(`xattr`, `spctl`)은 쓰지 않아도 된다.
+> [!IMPORTANT]
+> **4번을 해야 앱이 열린다.**
+> 시스템 설정 → 개인정보 보호 및 보안 → 보안 → **그래도 열기**
+>
+> 처음 한 번만 하면 된다.
 
-**경고가 뜨는 이유**: Apple의 유료 개발자 인증(공증)을 받지 않은 무료 앱이라 Apple이 안전한지 확인해 주지 않는다. 악성 코드가 발견됐다는 뜻은 아니다. 소스 코드는 이 저장소에 모두 공개돼 있다.
+**경고가 뜨는 이유**: Apple의 유료 개발자 인증(공증)을 받지 않은 무료 앱이라 Apple이 안전한지 확인해 주지 않는다. 악성 코드가 발견됐다는 뜻은 아니다. 이 앱은 인터넷에 연결하지 않고, 화면이나 입력한 내용을 읽지 않는다. 소스 코드는 이 저장소에 모두 공개돼 있다.
 
 **휴지통으로 이동을 눌렀다면**: 휴지통에서 앱을 꺼내거나 다시 내려받아 2번부터 한다.
 
@@ -59,12 +63,6 @@ macOS 13 이상, Apple Silicon·Intel 모두 지원.
 - **트리**: 한 번 누르면 조명이 켜지고, 두 번 누르면 흔들려서 쌓인 눈이 떨어진다.
 
 메뉴바의 강아지 아이콘에서 눈 양, 트리·눈사람·강아지 표시, 로그인 시 자동 실행을 켜고 끈다. 메뉴는 macOS 언어를 따라 한국어 또는 영어로 나온다.
-
-## 개인정보
-
-- 인터넷에 연결하지 않는다.
-- 키 입력 내용이나 화면 내용을 읽지 않는다. 마지막 입력 시각, 커서 위치, 창의 위치·크기와 어느 앱의 창인지만 본다.
-- 손쉬운 사용·화면 기록 같은 권한을 요구하지 않는다.
 
 ## 삭제
 
