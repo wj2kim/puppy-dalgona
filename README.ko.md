@@ -3,11 +3,14 @@
 [English](README.md) | 한국어
 
 <p align="center">
-  <a href="https://github.com/wj2kim/puppy-dalgona/releases/latest/download/puppy-dalgona.zip"><img src="docs/download-ko.svg" alt="맥용 무료 다운로드" height="64"></a><br>
+  <a href="https://github.com/wj2kim/puppy-dalgona/releases/latest/download/puppy-dalgona.zip"><img src="docs/download-ko.svg" alt="맥용 무료 다운로드" height="80"></a><br>
   무료 · macOS 13 이상 · Apple Silicon·Intel · <a href="#설치">설치 방법</a>
 </p>
 
-![달고나가 눈 속에 파고들었다가 머리에 눈을 얹고 나온다](docs/dive.gif)
+<p align="center">
+  <br>
+  <img src="docs/dive.gif" alt="달고나가 눈 속에 파고들었다가 머리에 눈을 얹고 나온다" width="100%">
+</p>
 
 맥 화면에 사는 골든리트리버 달고나. 눈이 내리고, 창 위와 바닥에 눈이 쌓이고, 달고나가 뛰어논다.
 
