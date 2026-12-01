@@ -25,8 +25,6 @@ The snow stops while you work and starts again when you take a break. Free and o
 
 Requires macOS 13 or later. Works on Apple Silicon and Intel.
 
-Use the link above. GitHub's green **Code → Download ZIP** button gives you the source code, not the app.
-
 ## Install
 
 1. Unzip it and move `Puppy Dalgona.app` to your **Applications** folder.

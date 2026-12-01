@@ -25,8 +25,6 @@
 
 macOS 13 이상, Apple Silicon·Intel 모두 지원.
 
-위 링크로 받는다. GitHub의 초록색 **Code → Download ZIP**에는 앱이 아니라 소스 코드가 들어 있다.
-
 ## 설치
 
 1. zip을 풀고 `Puppy Dalgona.app`을 **응용 프로그램** 폴더로 옮긴다.
