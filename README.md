@@ -19,8 +19,8 @@ The snow stops while you work and starts again when you take a break. Free and o
 | Rub for a belly flop | Throw the frisbee |
 |---|---|
 | ![Rub for a belly flop](docs/belly.gif) | ![Throw the frisbee](docs/frisbee.gif) |
-| **Throw snowballs** | **Shake the snow off the tree** |
-| ![Throw snowballs](docs/snowman.gif) | ![Shake the snow off the tree](docs/tree.gif) |
+| **Throw snowballs** | **Light up the tree, shake off the snow** |
+| ![Throw snowballs](docs/snowman.gif) | ![Light up the tree, shake off the snow](docs/tree-lights.gif) |
 
 ## Download
 

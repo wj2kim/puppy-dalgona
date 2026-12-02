@@ -32,7 +32,7 @@ enum Art {
     }
 
     /// 그림 속 기준점(포인트, 발밑 가운데 기준). scripts/slice_art.py가 그림에서 찾아 둔다.
-    /// mouths: 걷기 컷의 코끝, discs: 내려놓기 컷에 그려진 프리스비 가운데
+    /// mouths: 걷기 컷의 코끝, discs: 내려놓기 컷에 그려진 프리스비 가운데, lights: 트리의 별과 빨간 볼 가운데
     private static func points(_ file: String) -> [String: [CGFloat]] {
         guard let url = Bundle.main.url(forResource: file, withExtension: "json"),
               let data = try? Data(contentsOf: url),
@@ -43,11 +43,14 @@ enum Art {
 
     private static let mouths = points("mouths")
     private static let discs = points("discs")
+    private static let lights = points("lights")
     /// 강아지 컷마다 몸통 가운데 발끝. 컷마다 그림 폭이 달라도 몸이 같은 자리에 서게 한다.
     private static let anchors = points("anchors")
 
     static func mouth(_ name: String) -> CGPoint? { point(mouths[name]) }
     static func disc(_ name: String) -> CGPoint? { point(discs[name]) }
+
+    static func light(_ name: String) -> CGPoint? { point(lights[name]) }
 
     private static func point(_ values: [CGFloat]?) -> CGPoint? {
         guard let values, values.count == 2 else { return nil }
@@ -107,5 +110,40 @@ enum Art {
     static let shadow = render(60, 12) { ctx in
         ctx.setFillColor(NSColor(white: 0, alpha: 0.16).cgColor)
         ctx.fillEllipse(in: CGRect(x: 2, y: 2, width: 56, height: 8))
+    }
+
+    // MARK: Tree lights
+
+    private static func gradient(_ stops: [(NSColor, CGFloat)]) -> CGGradient {
+        CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB), colors: stops.map(\.0.cgColor) as CFArray, locations: stops.map(\.1))!
+    }
+
+    /// 가운데가 진하고 밖으로 사라지는 빛 번짐. core는 진한 가운데의 비율
+    static func halo(_ color: NSColor, core: CGFloat) -> SKTexture {
+        render(80, 80) { ctx in
+            let fade = gradient([
+                (color.withAlphaComponent(0.85), 0), (color.withAlphaComponent(0.65), core),
+                (color.withAlphaComponent(0.2), 0.6), (color.withAlphaComponent(0), 1),
+            ])
+            let center = CGPoint(x: 40, y: 40)
+            ctx.drawRadialGradient(fade, startCenter: center, startRadius: 0, endCenter: center, endRadius: 40, options: [])
+        }
+    }
+
+    /// 네 갈래 반짝이. 흰 바탕에서도 보이게 금빛 테두리를 두른다
+    static let glint = render(24, 24) { ctx in
+        let path = CGMutablePath()
+        for index in 0..<8 {
+            let radius: CGFloat = index.isMultiple(of: 2) ? 11 : 2.6
+            let angle = CGFloat(index) * .pi / 4
+            let point = CGPoint(x: 12 + cos(angle) * radius, y: 12 + sin(angle) * radius)
+            index == 0 ? path.move(to: point) : path.addLine(to: point)
+        }
+        path.closeSubpath()
+        ctx.setFillColor(NSColor(srgbRed: 1, green: 1, blue: 0.94, alpha: 1).cgColor)
+        ctx.setStrokeColor(NSColor(srgbRed: 1, green: 0.74, blue: 0.2, alpha: 0.9).cgColor)
+        ctx.setLineWidth(1.2)
+        ctx.addPath(path)
+        ctx.drawPath(using: .fillStroke)
     }
 }

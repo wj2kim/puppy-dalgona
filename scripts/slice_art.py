@@ -279,6 +279,7 @@ TREE_BOX = (155, 40, 780, 862)
 SNOWY_TREE_SHIFT = 813
 TREE_SCALE = 0.34
 TREE_SNOW_STAGES = 4
+MAX_BALL_AREA = 1600  # 양말(빨간 큰 덩어리)을 뺀다
 
 
 def small_round(mask, min_area, max_area):
@@ -303,12 +304,16 @@ def tree_parts(plain):
     # 빨간 볼은 리본(위)과 선물 상자(아래) 사이 잎 부분에만, 별은 맨 위에만 있다
     rows = np.arange(plain.shape[0])[:, None] / plain.shape[0]
     leaves = (rows > 0.33) & (rows < 0.72)
-    cores = small_round(ndimage.binary_opening(solid & (lum > 235), iterations=2), 30, 2500)
+    # 지팡이 사탕과 선물 상자의 흰 부분은 전구보다 덜 노랗거나(파랑이 많다) 아래쪽에 있다
+    cores = small_round(ndimage.binary_opening(solid & (lum > 235), iterations=2), 30, 2500) & (rows < 0.75)
+    labels, count = ndimage.label(cores)
+    blue = ndimage.mean(b, labels, range(1, count + 1))
+    cores = np.isin(labels, np.flatnonzero(blue < 220) + 1)
     # 전구를 번갈아 두 묶음으로 나눠 반짝이게 한다. 둘레의 노란 번짐도 전구와 함께 바뀐다.
     labels, count = ndimage.label(cores)
     halo = (lum > 170) & (r > g)
     groups = [ndimage.binary_dilation(np.isin(labels, np.arange(1 + k, count + 1, 2)), iterations=7) & halo for k in (0, 1)]
-    balls = small_round(ndimage.binary_opening(solid & (r > 170) & (g < 100) & (b < 100), iterations=3), 800, 6000) & leaves
+    balls = small_round(ndimage.binary_opening(solid & (r > 170) & (g < 100) & (b < 100), iterations=3), 800, MAX_BALL_AREA) & leaves
     balls = ndimage.binary_dilation(balls, iterations=2) & (r > 150) & (r - g > 60)
     star = largest_mask(solid & (rows < 0.2) & (r > 220) & (g > 160) & (b < 150))
     return groups, balls, star
@@ -336,28 +341,40 @@ def glow(rgba, mask, color, strength, radius):
     return out
 
 
-STAR_LIGHT = (255, 228, 120)
-BALL_LIGHT = (255, 40, 30)
+STAR_LIGHT = (255, 238, 110)
+BULB_LIGHT = (255, 205, 90)
 
 
-def tree_lights(rgba, covered, parts, levels, ball_level, star_glow, ball_glow):
-    """전구 묶음과 빨간 볼의 밝기를 바꾸고 별·볼에 빛 번짐을 더한다. 눈이 덮은 자리는 건드리지 않는다."""
+def tree_lights(rgba, covered, parts, levels, lit):
+    """전구 묶음의 밝기를 바꾸고, 켜져 있으면 별·빨간 볼을 밝힌다. 눈이 덮은 자리는 건드리지 않는다.
+    별과 볼 둘레로 번지는 빛은 앱(TreeLights.swift)이 움직이며 그린다."""
     groups, balls, star = parts
-    balls = balls & ~covered
     rgb = rgba[..., :3].astype(float)
-    lit = rgb
     for group, level in zip(groups, levels):
-        lit = np.where((group & ~covered)[..., None], rgb * [level, level * 0.92, level * 0.75], lit)
+        rgb = np.where((group & ~covered)[..., None], rgb * [level, level * 0.92, level * 0.75], rgb)
     # 볼은 빨강만 올리고 초록·파랑은 내려서, 밝아져도 분홍빛이 아니라 진한 빨강으로 빛난다
-    gain = [ball_level, 2 - ball_level, 2 - ball_level] if ball_level > 1 else ball_level
-    lit = np.where(balls[..., None], rgb * gain, lit)
+    ball_gain = [1.35, 0.75, 0.7] if lit else 0.8
+    rgb = np.where((balls & ~covered)[..., None], rgb * ball_gain, rgb)
     out = rgba.copy()
-    out[..., :3] = np.clip(lit, 0, 255).astype(np.uint8)
-    if star_glow:
-        out = glow(out, star, STAR_LIGHT, star_glow, 22)
-    if ball_glow:
-        out = glow(out, balls, BALL_LIGHT, ball_glow, 16)
+    out[..., :3] = np.clip(rgb, 0, 255).astype(np.uint8)
+    if lit:
+        # 별은 안쪽만 밝힌다. 번짐까지 구우면 갈색 테두리가 바래서 별 모양이 흐려진다
+        out[..., :3] = np.where(star[..., None], (out[..., :3] * 0.45 + np.array(STAR_LIGHT) * 0.55).astype(np.uint8), out[..., :3])
+        for group, level in zip(groups, levels):
+            if level == 1:
+                out = glow(out, group & ~covered, BULB_LIGHT, 0.9, 9)
     return out
+
+
+def light_points(parts, shape):
+    """별과 빨간 볼의 가운데(포인트, 트리 밑변 가운데 기준)"""
+    _, balls, star = parts
+    labels, count = ndimage.label(ndimage.binary_opening(balls, iterations=3))
+    centers = {"star": ndimage.center_of_mass(star)}
+    for index, center in enumerate(ndimage.center_of_mass(balls, labels, range(1, count + 1))):
+        centers[f"ball{index}"] = center
+    half = TREE_SCALE / 2
+    return {name: [round((x - shape[1] / 2) * half, 1), round((shape[0] - y) * half, 1)] for name, (y, x) in centers.items()}
 
 
 def export_trees():
@@ -383,11 +400,12 @@ def export_trees():
     print(f"tree snow blobs: {count}")
     parts = tree_parts(plain)
     snow = ndimage.binary_dilation(white, iterations=2)
-    # 꺼짐은 전구를 모두 어둡게, 켜짐은 두 묶음이 번갈아 밝아지고 별·빨간 볼도 빛이 커졌다 작아졌다 한다
+    (OUT / "lights.json").write_text(json.dumps(light_points(parts, plain.shape), indent=1))
+    # 꺼짐은 전구를 모두 어둡게, 켜짐은 두 묶음이 번갈아 밝아진다
     variants = {
-        "off": ((0.5, 0.5), 0.8, 0, 0),
-        "on1": ((1.0, 0.55), 1.0, 1.0, 0.5),
-        "on2": ((0.55, 1.0), 1.3, 0.6, 1.0),
+        "off": ((0.5, 0.5), False),
+        "on1": ((1, 0.55), True),
+        "on2": ((0.55, 1), True),
     }
     for stage in range(TREE_SNOW_STAGES + 1):
         pasted = stage_of < stage

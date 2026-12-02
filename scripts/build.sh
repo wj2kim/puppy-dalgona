@@ -4,7 +4,7 @@ set -eu
 cd "$(dirname "$0")/.."
 
 APP="build/Puppy Dalgona.app"
-VERSION="0.1.1"
+VERSION="0.1.2"
 rm -rf build && mkdir -p build/vfs "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp -R Resources/*.lproj Resources/*.png Resources/*.json Resources/AppIcon.icns "$APP/Contents/Resources/"
 

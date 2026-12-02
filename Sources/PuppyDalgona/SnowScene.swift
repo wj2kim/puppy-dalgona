@@ -55,6 +55,7 @@ final class SnowScene: SKScene {
     private let tree = Art.sprite("tree0-off")
     private var treeLit = false
     private var treeLight = "off"
+    private let treeLights = TreeLights(treeSize: Art.pointSize(Art.texture("tree0-off")))
     /// 0~1. 눈이 내리는 동안 차오르고, 그림은 단계(0~4)별로 눈 덩어리가 늘어난다.
     private var treeSnow: CGFloat = 0
     private var treeStage: Int { Int(treeSnow * 4) }
@@ -123,6 +124,7 @@ final class SnowScene: SKScene {
         dog.isHidden = !showDog
         frisbee.zPosition = 9
         frisbee.isHidden = !showDog
+        tree.addChild(treeLights)
         [tree, snowman, dog, frisbee].forEach(addChild)
 
         relayout()
@@ -208,6 +210,7 @@ final class SnowScene: SKScene {
 
     private func toggleTreeLights() {
         treeLit.toggle()
+        treeLights.setLit(treeLit)
         removeAction(forKey: "twinkle")
         guard treeLit else {
             treeLight = "off"
@@ -280,6 +283,7 @@ final class SnowScene: SKScene {
             treeSnow = min(treeSnow + CGFloat(dt) * snowSpeed / Self.treeFullSnowTime, 1)
         }
         drawTree()
+        treeLights.update()
 
         scanCountdown -= dt
         if scanCountdown <= 0 {
@@ -331,10 +335,10 @@ final class SnowScene: SKScene {
         }
 
         // 달리기·던지기처럼 빠른 움직임은 30fps, 눈·걷기·동작 컷·짧은 효과는 20fps,
-        // 아무것도 안 움직이면 4fps. 트리 조명(0.5초 간격)과 앉거나 자는 강아지는 4fps로 충분하다.
+        // 트리 조명만 켜져 있으면 10fps, 아무것도 안 움직이면 4fps. 앉거나 자는 강아지는 4fps로 충분하다.
         let fast = held != nil || frisbee.state == .flying || !snowballs.isEmpty || (showDog && dog.isFast)
-        let animating = isFalling || fastScanRemaining > 0 || (showDog && dog.isAnimating) || children.contains { $0.hasActions() }
-        let fps = fast ? 30 : animating ? 20 : 4
+        let animating = isFalling || fastScanRemaining > 0 || (showDog && dog.isAnimating) || treeLights.isSwelling || children.contains { $0.hasActions() }
+        let fps = fast ? 30 : animating ? 20 : showTree && treeLit ? 10 : 4
         if let view, view.preferredFramesPerSecond != fps { view.preferredFramesPerSecond = fps }
     }
 
