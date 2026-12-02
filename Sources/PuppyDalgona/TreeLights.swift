@@ -70,7 +70,7 @@ final class TreeLights: SKNode {
         let swell = Self.wave(pow(min(time / Self.swellTime, 1), 0.7), period: 1)
 
         let pulse = Self.wave(time, period: 2)
-        place(starHalo, size: 74 + 14 * pulse + 70 * swell, alpha: 0.75 + 0.25 * pulse)
+        place(starHalo, size: 60 + 10 * pulse + 40 * swell, alpha: 0.55 + 0.2 * pulse)
         place(starGlint, size: 10 + 12 * Self.wave(time, period: 1.5) + 16 * swell, alpha: 1)
 
         for (index, ball) in balls.enumerated() {

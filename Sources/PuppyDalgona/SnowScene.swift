@@ -347,21 +347,32 @@ final class SnowScene: SKScene {
     private func updateSnowballs(_ dt: CGFloat) {
         let target = snowman.frame.insetBy(dx: snowman.size.width * 0.2, dy: 4)
         let dogTarget = dog.frame.insetBy(dx: dog.size.width * 0.15, dy: 4)
+        // 세게 던지면 한 프레임에 70pt 넘게 날아 눈사람 판정 폭(약 45pt)을 건너뛴다. 8pt씩 나눠 검사한다.
         for ball in snowballs where ball.isFlying {
-            ball.step(dt)
-            if showSnowman, snowmanStage < 4, !isRebuilding, target.contains(ball.position) {
-                splat(at: ball.position)
-                hitSnowman()
-            } else if showDog, dogTarget.contains(ball.position), dog.hitBySnow() {
-                splat(at: ball.position)
-            } else if ball.position.y <= standY + 4 {
-                splat(at: CGPoint(x: ball.position.x, y: standY + 4))
-            } else if ball.position.x > -50, ball.position.x < size.width + 50 {
-                continue
+            let steps = max(1, Int((hypot(ball.velocity.dx, ball.velocity.dy) * dt / 8).rounded(.up)))
+            for _ in 0..<steps {
+                ball.step(dt / CGFloat(steps))
+                if landed(ball, snowman: target, dog: dogTarget) {
+                    ball.removeFromParent()
+                    break
+                }
             }
-            ball.removeFromParent()
         }
         snowballs.removeAll { $0.parent == nil }
+    }
+
+    private func landed(_ ball: Snowball, snowman target: CGRect, dog dogTarget: CGRect) -> Bool {
+        if showSnowman, snowmanStage < 4, !isRebuilding, target.contains(ball.position) {
+            splat(at: ball.position)
+            hitSnowman()
+        } else if showDog, dogTarget.contains(ball.position), dog.hitBySnow() {
+            splat(at: ball.position)
+        } else if ball.position.y <= standY + 4 {
+            splat(at: CGPoint(x: ball.position.x, y: standY + 4))
+        } else {
+            return ball.position.x < -50 || ball.position.x > size.width + 50
+        }
+        return true
     }
 
     private func splat(at point: CGPoint) {
